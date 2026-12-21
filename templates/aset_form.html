@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit Aset' if aset else 'Tambah Aset' }} - Peminjaman Kampus{% endblock %}
+{% block content %}
+<div class="card narrow">
+  <h2>{{ 'Edit Ruang / Fasilitas' if aset else 'Tambah Ruang / Fasilitas' }}</h2>
+
+  <form method="post" class="form">
+    <label for="nama_aset">Nama Ruang / Fasilitas</label>
+    <input id="nama_aset" name="nama_aset" type="text" value="{{ aset.nama_aset if aset else '' }}" required>
+
+    <label for="jenis">Jenis</label>
+    <select id="jenis" name="jenis" required>
+      <option value="Ruangan" {{ 'selected' if aset and aset.jenis == 'Ruangan' else '' }}>Ruangan</option>
+      <option value="Fasilitas/Alat" {{ 'selected' if aset and aset.jenis == 'Fasilitas/Alat' else '' }}>Fasilitas/Alat</option>
+    </select>
+
+    <label for="lokasi">Lokasi</label>
+    <input id="lokasi" name="lokasi" type="text" value="{{ aset.lokasi if aset else '' }}">
+
+    <label for="stok_tersedia">Stok Tersedia</label>
+    <input id="stok_tersedia" name="stok_tersedia" type="number" min="0" value="{{ aset.stok_tersedia if aset else 1 }}" required>
+
+    <label for="status">Status</label>
+    <select id="status" name="status" required>
+      <option value="Tersedia" {{ 'selected' if aset and aset.status == 'Tersedia' else '' }}>Tersedia</option>
+      <option value="Dipinjam" {{ 'selected' if aset and aset.status == 'Dipinjam' else '' }}>Dipinjam</option>
+      <option value="Rusak/Maintenance" {{ 'selected' if aset and aset.status == 'Rusak/Maintenance' else '' }}>Rusak/Maintenance</option>
+    </select>
+
+    <div class="row-gap">
+      <button type="submit" class="btn">Simpan</button>
+      <a href="{{ url_for('dashboard') }}" class="btn-secondary">Batal</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

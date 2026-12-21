@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Login - Peminjaman Kampus{% endblock %}
+{% block content %}
+<div class="card narrow">
+  <h2>Login</h2>
+  <form method="post" class="form">
+    <label for="identitas">Email atau NIM</label>
+    <input id="identitas" name="identitas" type="text" required autofocus>
+
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" required>
+
+    <button type="submit" class="btn">Masuk</button>
+  </form>
+</div>
+{% endblock %}

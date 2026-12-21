@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Isi Pengembalian - Peminjaman Kampus{% endblock %}
+{% block content %}
+<div class="card narrow">
+  <h2>Isi Waktu Pengembalian (#{{ trx.id_peminjaman }})</h2>
+  <p><strong>Peminjam:</strong> {{ trx.peminjam }}</p>
+  <p><strong>Keperluan:</strong> {{ trx.keperluan }}</p>
+  <p><strong>Waktu Pinjam:</strong> {{ trx.waktu_pinjam }}</p>
+  <ul>
+    {% for d in details %}
+      <li>{{ d.nama_aset }} — {{ d.jumlah }}</li>
+    {% endfor %}
+  </ul>
+
+  <form method="post" class="form">
+    <label for="waktu_kembali">Waktu Kembali</label>
+    <input id="waktu_kembali" name="waktu_kembali" type="datetime-local" value="{{ sekarang }}" required>
+
+    <div class="row-gap">
+      <button type="submit" class="btn">Kirim Pengembalian</button>
+      <a href="{{ url_for('dashboard') }}" class="btn-secondary">Kembali</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

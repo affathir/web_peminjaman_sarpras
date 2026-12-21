@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - Peminjaman Kampus{% endblock %}
+{% block content %}
+<section class="card">
+  <div class="row-between">
+    <h2>Daftar Ruang &amp; Fasilitas</h2>
+    {% if session.get("role") == "Admin" %}
+      <a href="{{ url_for('kelola_aset') }}" class="btn">+ Tambah Aset</a>
+    {% endif %}
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Nama</th>
+          <th>Jenis</th>
+          <th>Lokasi</th>
+          <th>Stok Tersedia</th>
+          <th>Status</th>
+          {% if session.get("role") == "Admin" %}
+            <th>Aksi</th>
+          {% endif %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for a in aset_list %}
+          <tr>
+            <td>{{ a.nama_aset }}</td>
+            <td>{{ a.jenis }}</td>
+            <td>{{ a.lokasi or '-' }}</td>
+            <td>{{ a.stok_tersedia }}</td>
+            <td><span class="badge">{{ a.status }}</span></td>
+            {% if session.get("role") == "Admin" %}
+              <td><a href="{{ url_for('kelola_aset', id_aset=a.id_aset) }}">Edit</a></td>
+            {% endif %}
+          </tr>
+        {% else %}
+          <tr><td colspan="{{ 6 if session.get('role') == 'Admin' else 5 }}">Belum ada data aset.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card">
+  <div class="row-between">
+    <h2>Riwayat &amp; Status Peminjaman</h2>
+    <div class="filter-links">
+      <a href="{{ url_for('dashboard') }}" class="{{ 'active' if not status_filter }}">Semua</a>
+      <a href="{{ url_for('dashboard', status='Sedang Dipinjam') }}" class="{{ 'active' if status_filter == 'Sedang Dipinjam' }}">Sedang Dipinjam</a>
+      <a href="{{ url_for('dashboard', status='Menunggu Konfirmasi Kembali') }}" class="{{ 'active' if status_filter == 'Menunggu Konfirmasi Kembali' }}">Menunggu Konfirmasi</a>
+      <a href="{{ url_for('dashboard', status='Selesai') }}" class="{{ 'active' if status_filter == 'Selesai' }}">Selesai</a>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          {% if session.get("role") == "Admin" %}
+            <th>Peminjam</th>
+          {% endif %}
+          <th>Keperluan</th>
+          <th>Item Dipinjam</th>
+          <th>Waktu Pinjam</th>
+          <th>Waktu Kembali</th>
+          <th>Status</th>
+          <th>Kondisi</th>
+          <th>Aksi</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in peminjaman_list %}
+          <tr>
+            <td>#{{ p.id_peminjaman }}</td>
+            {% if session.get("role") == "Admin" %}
+              <td>{{ p.peminjam }} ({{ p.nim }})</td>
+            {% endif %}
+            <td>{{ p.keperluan }}</td>
+            <td>{{ p.daftar_item or '-' }}</td>
+            <td>{{ p.waktu_pinjam }}</td>
+            <td>{{ p.waktu_kembali or '-' }}</td>
+            <td><span class="badge">{{ p.status_pinjam }}</span></td>
+            <td>{{ p.kondisi_kembali or '-' }}</td>
+            <td class="actions">
+              {% if p.status_pinjam == 'Sedang Dipinjam' %}
+                <a href="{{ url_for('isi_kembali', id_peminjaman=p.id_peminjaman) }}">Isi Kembali</a>
+              {% endif %}
+              {% if session.get("role") == "Admin" and p.status_pinjam != 'Selesai' %}
+                <a href="{{ url_for('konfirmasi_admin', id_peminjaman=p.id_peminjaman) }}">Konfirmasi</a>
+              {% endif %}
+            </td>
+          </tr>
+        {% else %}
+          <tr><td colspan="{{ 9 if session.get('role') == 'Admin' else 8 }}">Belum ada transaksi peminjaman.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

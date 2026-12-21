@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Pinjam Baru - Peminjaman Kampus{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>Form Peminjaman Langsung</h2>
+  <p class="muted">Jam pinjam dan identitas akun akan tercatat otomatis saat disimpan.</p>
+
+  <form method="post" class="form">
+    <label for="keperluan">Keperluan</label>
+    <textarea id="keperluan" name="keperluan" rows="3" required placeholder="Contoh: Rapat himpunan / Praktikum mandiri"></textarea>
+
+    <h3>Item Ruang / Fasilitas (isi baris yang dipakai)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Baris</th>
+            <th>Ruang / Fasilitas</th>
+            <th>Jumlah</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for i in range(1, 5) %}
+            <tr>
+              <td>{{ i }}</td>
+              <td>
+                <select name="id_aset[]">
+                  <option value="">-- Pilih ruang/fasilitas --</option>
+                  {% for a in aset_tersedia %}
+                    <option value="{{ a.id_aset }}">
+                      {{ a.nama_aset }} ({{ a.jenis }} - stok: {{ a.stok_tersedia }})
+                    </option>
+                  {% endfor %}
+                </select>
+              </td>
+              <td>
+                <input type="number" name="jumlah[]" min="1" value="1">
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="row-gap">
+      <button type="submit" class="btn">Simpan Peminjaman</button>
+      <a href="{{ url_for('dashboard') }}" class="btn-secondary">Batal</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

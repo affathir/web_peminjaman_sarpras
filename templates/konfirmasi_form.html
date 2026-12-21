@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Konfirmasi Pengembalian - Peminjaman Kampus{% endblock %}
+{% block content %}
+<div class="card narrow">
+  <h2>Konfirmasi Pengembalian Admin (#{{ trx.id_peminjaman }})</h2>
+  <p><strong>Peminjam:</strong> {{ trx.peminjam }}</p>
+  <p><strong>Keperluan:</strong> {{ trx.keperluan }}</p>
+  <p><strong>Waktu Pinjam:</strong> {{ trx.waktu_pinjam }}</p>
+  <p><strong>Status Saat Ini:</strong> {{ trx.status_pinjam }}</p>
+  <ul>
+    {% for d in details %}
+      <li>{{ d.nama_aset }} — {{ d.jumlah }}</li>
+    {% endfor %}
+  </ul>
+
+  <form method="post" class="form">
+    <label for="waktu_kembali">Waktu Kembali</label>
+    <input id="waktu_kembali" name="waktu_kembali" type="datetime-local" value="{{ default_waktu }}" required>
+
+    <label for="kondisi_kembali">Kondisi Aset</label>
+    <select id="kondisi_kembali" name="kondisi_kembali" required>
+      <option value="Baik">Baik (stok dikembalikan)</option>
+      <option value="Rusak">Rusak (set Rusak/Maintenance)</option>
+      <option value="Hilang">Hilang (set Rusak/Maintenance)</option>
+    </select>
+
+    <div class="row-gap">
+      <button type="submit" class="btn">Konfirmasi Selesai</button>
+      <a href="{{ url_for('dashboard') }}" class="btn-secondary">Batal</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

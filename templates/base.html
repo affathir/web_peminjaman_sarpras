@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Peminjaman Kampus{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Peminjaman Fasilitas &amp; Ruang Kampus</div>
+    {% if session.get("user_id") %}
+      <nav class="nav">
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('pinjam_baru') }}">Pinjam Baru</a>
+        {% if session.get("role") == "Admin" %}
+          <a href="{{ url_for('kelola_aset') }}">Tambah Aset</a>
+        {% endif %}
+        <span class="user-info">{{ session.get("nama") }} ({{ session.get("role") }})</span>
+        <a href="{{ url_for('logout') }}" class="btn-link">Logout</a>
+      </nav>
+    {% endif %}
+  </header>
+
+  <main class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
